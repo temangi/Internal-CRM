@@ -1,5 +1,5 @@
-import { create } from 'zustand';
-import type { SessionLogEntry } from '@/types/application';
+import { create } from "zustand";
+import type { SessionLogEntry } from "@/types/application";
 
 interface SessionLogState {
   entries: SessionLogEntry[];
@@ -19,8 +19,8 @@ export const useSessionLogStore = create<SessionLogState>((set) => ({
   addEntry: (clientName, message) =>
     set((state) => ({
       entries: [
-        ...state.entries,
         { id: generateId(), timestamp: Date.now(), clientName, message },
+        ...state.entries,
       ],
     })),
 

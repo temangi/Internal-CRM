@@ -69,7 +69,9 @@ npm start
 
 ```
 app/
-  page.tsx              # Главная страница: таблица, фильтры, модалка, лог
+  layout.tsx            # Корневой лейаут 
+  page.tsx              # Главная страница
+  page.module.scss      # Стили конкретно для главной страницы
 components/
   ApplicationsTable.tsx # Таблица заявок
   StatusFilter.tsx      # Фильтр по статусу
@@ -83,6 +85,10 @@ hooks/
 store/
   useApplicationsStore.ts # Заявки, загрузка, обновление
   useSessionLogStore.ts   # Сессионный лог
+styles/                 
+  _variables.scss       # Цвета: $slate-900, $sky-400 и т.д.
+  _keyframes.scss       # Анимации 
+  globals.scss          # Базовые стили проекта
 lib/
   api.ts                 # Mock API (fetchApplications, updateApplication)
 types/
