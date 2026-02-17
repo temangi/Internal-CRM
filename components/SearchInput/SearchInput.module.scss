@@ -1,0 +1,45 @@
+@use "../../styles/variables" as *;
+
+.wrap {
+  position: relative;
+  flex: 1;
+  max-width: 24rem;
+}
+
+.icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: $slate-400;
+}
+
+.input {
+  width: 100%;
+  padding: 0.625rem 1rem 0.625rem 2.5rem;
+  font-size: 0.875rem;
+  color: $slate-800;
+  border: 1px solid $slate-200;
+  border-radius: $radius-xl;
+  background: $white;
+  cursor: pointer;
+  transition:
+    border-color $transition,
+    box-shadow $transition,
+    outline $transition;
+
+  &::placeholder {
+    color: $slate-400;
+  }
+  &::-webkit-search-cancel-button {
+    cursor: pointer;
+    padding: 2px;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $sky-400;
+    box-shadow: 0 0 0 2px rgba($sky-400, 0.2);
+  }
+}

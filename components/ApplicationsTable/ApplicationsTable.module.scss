@@ -1,0 +1,111 @@
+@use '../../styles/variables' as *;
+
+.wrap {
+  overflow: hidden;
+  border-radius: $radius-2xl;
+  border: 1px solid $slate-200;
+  background: $white;
+  box-shadow: $shadow-sm;
+  transition: all $transition-slow;
+
+  &:hover {
+    box-shadow: $shadow-md;
+  }
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  min-width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+
+  thead tr {
+    background: rgba($slate-50, 0.9);
+  }
+
+  th {
+    padding: 1rem 1.5rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: $black;
+  }
+
+  tbody {
+    background: $white;
+
+    tr {
+      border-top: 2px solid $slate-200;
+      cursor: pointer;
+      transition: all 0.2s;
+
+      &:hover {
+        background: rgba($sky-50, 0.8);
+      }
+
+      &:active {
+        background: rgba($sky-100, 0.6);
+      }
+    }
+  }
+
+  td {
+    padding: 1rem 1.5rem;
+    font-size: 0.875rem;
+    color: $black;
+
+    &.id {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, monospace;
+    }
+
+    &.name {
+      font-weight: 500;
+    }
+
+    &.limit {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
+
+.empty {
+  padding: 4rem 1.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: $black;
+}
+
+.badge {
+  display: inline-flex;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 9999px;
+  transition: color 0.2s;
+
+  &.new {
+    background: $amber-100;
+    color: $amber-800;
+    border: 1px solid rgba($amber-200, 0.6);
+  }
+
+  &.approved {
+    background: $emerald-100;
+    color: $emerald-800;
+    border: 1px solid rgba($emerald-200, 0.6);
+  }
+
+  &.rejected {
+    background: $red-50;
+    color: $red-700;
+    border: 1px solid rgba($red-200, 0.6);
+  }
+}

@@ -1,0 +1,50 @@
+@use '../../styles/variables' as *;
+
+.section {
+  padding: 1.25rem;
+  border-radius: $radius-2xl;
+  border: 1px solid rgba($slate-200, 0.8);
+  background: $white;
+  box-shadow: $shadow-sm;
+  transition: all $transition-slow;
+}
+
+.title {
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: $black;
+}
+
+.empty {
+  padding: 1.5rem;
+  border-radius: $radius-xl;
+  background: rgba($slate-50, 0.8);
+  text-align: center;
+  font-size: 0.875rem;
+  color: $black;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  padding: 0.75rem 1rem;
+  border-radius: $radius-xl;
+  background: rgba($slate-50, 0.8);
+  font-size: 0.875rem;
+  color: $black;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background: rgba($slate-100, 0.8);
+  }
+}

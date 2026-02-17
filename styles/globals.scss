@@ -1,0 +1,68 @@
+@use 'variables' as *;
+@use 'keyframes';
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --background: #{$background};
+  --foreground: #{$foreground};
+  --card-border: #{$card-border};
+  --transition: #{$transition};
+  --transition-slow: #{$transition-slow};
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f172a;
+    --foreground: #f1f5f9;
+    --card: #1e293b;
+    --card-border: #334155;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.transition-smooth {
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition),
+    opacity $transition-slow;
+}
+
+.animate-in-fade {
+  animation: fadeIn $transition-slow ease-out forwards;
+}
+
+.table-content-in {
+  animation: tableContentIn 0.35s $ease-out forwards;
+}
+
+.modal-backdrop-in {
+  animation: modalBackdropIn 0.35s ease-out forwards;
+}
+
+.modal-panel-in {
+  animation: modalPanelIn 0.35s $ease-out forwards;
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--card-border) 25%,
+    #f1f5f9 50%,
+    var(--card-border) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}

@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Модуль управления кредитными лимитами (Internal CRM)
 
-## Getting Started
+Прототип интерфейса для внутренних сотрудников банка: просмотр заявок на изменение кредитного лимита, редактирование с валидацией и сессионным логом действий.
 
-First, run the development server:
+## Стек
+
+- **Framework:** React + TypeScript (Next.js 16, App Router)
+- **State management:** Zustand
+- **API:** Имитация запросов (Promise + setTimeout)
+- **Стили:** SCSS
+
+## Локальный запуск
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Откройте [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Сборка для продакшена:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Архитектура и обоснование решений
 
-To learn more about Next.js, take a look at the following resources:
+### Управление состоянием (Zustand)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Выбран **Zustand** как компромисс между простотой и достаточной структурой:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Минимум бойлерплейта по сравнению с Redux Toolkit.
+- Глобальное состояние заявок и лога сессии доступно из любого компонента без провайдеров.
+- Селекторы позволяют подписываться только на нужные поля и уменьшать лишние перерисовки.
+- Не требует оборачивать приложение в провайдер; удобно для изолированного модуля внутри большего приложения.
 
-## Deploy on Vercel
+Два стора:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **useApplicationsStore** — заявки, загрузка, обновление, ошибки и загрузка (loading).
+- **useSessionLogStore** — записи лога за текущую сессию (до перезагрузки страницы).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Бизнес-логика в хуках
+
+Вся логика вынесена в кастомные хуки, компоненты остаются презентационными:
+
+- **useApplicationsFilter** — фильтрация по статусу (New / Approved / Rejected) и поиск по ФИО с **debounce 300 ms** для уменьшения количества пересчётов и будущих запросов к API.
+- **useApplicationForm** — валидация лимита (0–10 000 000 ₽), зависимое поле «Причина» (обязательно при лимите > 1 000 000 ₽, пункт «Особый риск» появляется только в этом случае).
+- **useSessionLog** — формирование текста записей лога (изменение лимита, смена статуса) и добавление их в store.
+
+### TypeScript
+
+- Типы и интерфейсы для заявки, статусов, причин, записей лога и пропсов компонентов заданы в `types/application.ts`.
+- Тип `any` не используется.
+
+### Обработка состояний
+
+- **Loading:** при загрузке заявок показывается блок «Загрузка заявок…».
+- **Ошибки API:** сообщение об ошибке выводится над таблицей; при сохранении в модалке ошибка показывается в форме.
+- В модалке кнопка «Сохранить» блокируется на время запроса (isSubmitting).
+
+### Остальное
+
+- **Маскирование счёта:** утилита `maskAccount()` — формат `40817 * * * * 1234`.
+- **Лог сессии:** отображается под таблицей, сохраняется при переключении между карточками клиентов и очищается только при перезагрузке страницы.
+
+## Структура проекта
+
+```
+app/
+  page.tsx              # Главная страница: таблица, фильтры, модалка, лог
+components/
+  ApplicationsTable.tsx # Таблица заявок
+  StatusFilter.tsx      # Фильтр по статусу
+  SearchInput.tsx       # Поле поиска по ФИО
+  EditApplicationModal.tsx # Модалка редактирования (лимит, причина, статус)
+  SessionLog.tsx        # Блок лога изменений
+hooks/
+  useApplicationsFilter.ts # Фильтр + debounce поиска
+  useApplicationForm.ts    # Валидация и зависимые поля формы
+  useSessionLog.ts         # Добавление записей в лог
+store/
+  useApplicationsStore.ts # Заявки, загрузка, обновление
+  useSessionLogStore.ts   # Сессионный лог
+lib/
+  api.ts                 # Mock API (fetchApplications, updateApplication)
+types/
+  application.ts        # Интерфейсы и типы
+utils/
+  formatAccount.ts       # Маскирование счёта
+  debounce.ts            # Debounce для поиска
+```
+
+## Функциональные требования (чек-лист)
+
+- [x] Таблица: ID клиента, ФИО, Текущий лимит, Желаемый лимит, Статус
+- [x] Фильтрация по статусу (New / Approved / Rejected)
+- [x] Поиск по ФИО с debounce
+- [x] Модалка по клику на строку
+- [x] Маскирование счёта: 40817 * * * * 1234
+- [x] Поле «Новый лимит», поле «Причина» (Select)
+- [x] При лимите > 1 000 000 ₽ — причина обязательна, в списке появляется «Особый риск»
+- [x] Валидация лимита: 0–10 000 000 ₽
+- [x] Сессионный лог изменений (сохраняется при переключении карточек до перезагрузки)

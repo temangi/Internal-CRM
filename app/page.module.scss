@@ -1,0 +1,144 @@
+@use '../styles/variables' as *;
+
+.root {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, $slate-50 0%, rgba($slate-100, 0.8) 100%);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid rgba($slate-200, 0.6);
+  background: rgba($white, 0.95);
+  box-shadow: $shadow-sm;
+  backdrop-filter: blur(12px);
+  transition: all $transition-slow;
+
+  .inner {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1.25rem 1rem;
+  }
+
+  .title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: $slate-800;
+  }
+
+  .subtitle {
+    margin-top: 0.125rem;
+    font-size: 0.875rem;
+    color: $slate-500;
+  }
+}
+
+.main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.filtersBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  border-radius: $radius-2xl;
+  border: 1px solid rgba($slate-200, 0.6);
+  background: $white;
+  box-shadow: $shadow-sm;
+  transition: all $transition-slow;
+}
+
+.error {
+  margin-bottom: 1.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: $radius-xl;
+  border: 1px solid $red-200;
+  background: rgba($red-50, 0.9);
+  font-size: 0.875rem;
+  color: $red-700;
+  box-shadow: $shadow-sm;
+
+  &[role='alert'] {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+}
+
+.loading {
+  overflow: hidden;
+  border-radius: $radius-2xl;
+  border: 1px solid $slate-200;
+  background: $white;
+  box-shadow: $shadow-sm;
+}
+
+.loadingRow {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid $slate-100;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.loadingCell {
+  height: 1.25rem;
+  border-radius: 0.25rem;
+
+  &.id {
+    width: 6rem;
+  }
+  &.name {
+    flex: 1;
+    max-width: 12.5rem;
+  }
+  &.limit {
+    width: 7rem;
+  }
+  &.badge {
+    height: 1.5rem;
+    width: 5rem;
+    border-radius: 9999px;
+  }
+}
+
+.loadingFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 3rem 1rem;
+  color: $slate-500;
+}
+
+.spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid #cbd5e1;
+  border-top-color: #475569;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tableWrap {
+  margin-bottom: 0;
+}
+
+.logWrap {
+  margin-top: 2.5rem;
+}
