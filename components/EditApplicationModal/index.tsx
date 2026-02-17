@@ -43,6 +43,15 @@ export function EditApplicationModal({
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   useEffect(() => {
+  const originalStyle = window.getComputedStyle(document.body).overflow;
+  document.body.style.overflow = "hidden";
+  return () => {
+    document.body.style.overflow = originalStyle;
+  };
+}, []);
+
+
+  useEffect(() => {
     resetForm(application);
   }, [application, resetForm]);
 
